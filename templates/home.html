@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel &amp; Tourism Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f4f3ef;
+            --navy-dark: #0f172a;
+            --navy-mid: #1e293b;
+            --gold-accent: #d97706;
+            --gold-hover: #b45309;
+            --gold-soft: #fef3c7;
+            --cream-box: #fffbeb;
+            --cream-border: #fde68a;
+            --emerald-bg: #d1fae5;
+            --emerald-text: #065f46;
+            --danger-bg: #fee2e2;
+            --danger-text: #b91c1c;
+            --surface: #ffffff;
+            --surface-muted: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            padding: 32px 20px 72px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            margin-bottom: 14px;
+        }
+
+        .breadcrumb span {
+            color: var(--gold-accent);
+        }
+
+        /* Top Navy Header Banner */
+        .hub-banner {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 30px 36px;
+            border-bottom: 4px solid var(--gold-accent);
+            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .module-pill {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.22);
+            color: #fcd34d;
+            border: 1px solid rgba(252, 211, 77, 0.35);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+
+        .hub-banner h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .hub-banner p {
+            color: #cbd5e1;
+            font-size: 14.5px;
+            max-width: 580px;
+        }
+
+        .status-badge {
+            background: var(--emerald-bg);
+            color: var(--emerald-text);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Module Tabs Bar */
+        .tabs-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+            margin-bottom: 28px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-tab {
+            padding: 10px 18px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            background: var(--surface-muted);
+            color: var(--navy-dark);
+        }
+
+        .nav-tab.active {
+            background: var(--navy-dark);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+        }
+
+        /* Main Split Layout */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 370px 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        /* Add Form Card */
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.1);
+            position: sticky;
+            top: 24px;
+        }
+
+        .form-card-head {
+            background: var(--navy-dark);
+            color: #ffffff;
+            padding: 18px 24px;
+            border-bottom: 3px solid var(--gold-accent);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .form-card-body {
+            padding: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            background: var(--surface-muted);
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--gold-accent);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 11px;
+            background: var(--gold-accent);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 4px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28);
+        }
+
+        /* Records List */
+        .records-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .record-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.09);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .record-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        .record-top {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+            color: #ffffff;
+            padding: 20px 26px;
+            border-bottom: 3px solid var(--gold-accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .record-top h3 {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .record-body {
+            padding: 22px 26px;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .mini-box {
+            background: var(--surface-muted);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .mini-label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .mini-val {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .mini-val.gold {
+            color: var(--gold-accent);
+        }
+
+        .excerpt-box {
+            background: var(--cream-box);
+            border: 1px solid var(--cream-border);
+            border-left: 4px solid var(--gold-accent);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .excerpt-box p {
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .excerpt-box a {
+            color: var(--gold-hover);
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 6px;
+        }
+
+        .excerpt-box a:hover {
+            text-decoration: underline;
+        }
+
+        .record-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .record-footer form {
+            margin: 0;
+        }
+
+        .btn-navy, .btn-amber, .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-navy {
+            background: var(--navy-dark);
+            color: #ffffff;
+        }
+
+        .btn-navy:hover {
+            background: var(--navy-mid);
+        }
+
+        .btn-amber {
+            background: var(--gold-accent);
+            color: #ffffff;
+        }
+
+        .btn-amber:hover {
+            background: var(--gold-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-text);
+            color: #ffffff;
+        }
+
+        .empty-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 44px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 920px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 14px 56px;
+            }
+            .hub-banner, .record-top, .record-body, .form-card-body {
+                padding: 20px;
+            }
+            .hub-banner h1 {
+                font-size: 24px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="breadcrumb">Travel &amp; Tourism Hub / <span>{{ active_tab|capitalize }}</span></div>
+
+        <header class="hub-banner">
+            <div>
+                <span class="module-pill">🌍 Travel Operations</span>
+                <h1>Travel &amp; Tourism Hub</h1>
+                <p>Manage destinations, packages, customers, bookings, itineraries, and payments.</p>
+            </div>
+            <span class="status-badge">
+                {% if active_tab == 'destinations' %}{{ destinations|length }} Destinations
+                {% elif active_tab == 'packages' %}{{ packages|length }} Packages
+                {% elif active_tab == 'customers' %}{{ customers|length }} Customers
+                {% elif active_tab == 'bookings' %}{{ bookings|length }} Bookings
+                {% elif active_tab == 'itineraries' %}{{ itineraries|length }} Itineraries
+                {% elif active_tab == 'payments' %}{{ payments|length }} Payments
+                {% endif %}
+            </span>
+        </header>
+
+        <div class="tabs-card">
+            <nav class="nav-tabs">
+                <a href="/?tab=destinations" class="nav-tab {% if active_tab == 'destinations' %}active{% endif %}">📍 Destinations</a>
+                <a href="/?tab=packages" class="nav-tab {% if active_tab == 'packages' %}active{% endif %}">🎒 Packages</a>
+                <a href="/?tab=customers" class="nav-tab {% if active_tab == 'customers' %}active{% endif %}">🧳 Customers</a>
+                <a href="/?tab=bookings" class="nav-tab {% if active_tab == 'bookings' %}active{% endif %}">📅 Bookings</a>
+                <a href="/?tab=itineraries" class="nav-tab {% if active_tab == 'itineraries' %}active{% endif %}">🗓 Itineraries</a>
+                <a href="/?tab=payments" class="nav-tab {% if active_tab == 'payments' %}active{% endif %}">💳 Payments</a>
+            </nav>
+        </div>
+
+        <!-- DESTINATIONS -->
+        {% if active_tab == 'destinations' %}
+        <div class="workspace-grid">
+            <aside class="form-card">
+                <div class="form-card-head">➕ Add Destination</div>
+                <div class="form-card-body">
+                    <form action="/destinations/add" method="POST">
+                        <label>Destination Name</label>
+                        <input type="text" name="name" placeholder="e.g., Kyoto" required>
+                        <label>Country</label>
+                        <input type="text" name="country" placeholder="e.g., Japan" required>
+                        <label>Description</label>
+                        <input type="text" name="description" placeholder="Highlights, climate, and travel overview..." required>
+                        <button type="submit" class="submit-btn">Add Destination</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="records-stack">
+                {% for d in destinations %}
+                <div class="record-card">
+                    <div class="record-top">
+                        <h3>{{ d.name }}</h3>
+                        <span class="status-badge">{{ d.country }}</span>
+                    </div>
+                    <div class="record-body">
+                        <div class="mini-grid">
+                            <div class="mini-box">
+                                <span class="mini-label">Destination</span>
+                                <span class="mini-val">{{ d.name }}</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Country</span>
+                                <span class="mini-val gold">{{ d.country }}</span>
+                            </div>
+                        </div>
+                        <div class="excerpt-box">
+                            <p>
+                                {{ d.description[:85] }}
+                                <a href="/single/destinations/{{ d.id }}">Read more →</a>
+                            </p>
+                        </div>
+                        <div class="record-footer">
+                            <a href="/single/destinations/{{ d.id }}" class="btn-navy">Details</a>
+                            <a href="/edit/destinations/{{ d.id }}" class="btn-amber">✏️ Edit</a>
+                            <form action="/destinations/delete/{{ d.id }}" method="POST">
+                                <button type="submit" class="btn-danger">🗑 Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-card">No destinations added yet.</div>
+                {% endfor %}
+            </section>
+        </div>
+
+        <!-- PACKAGES -->
+        {% elif active_tab == 'packages' %}
+        <div class="workspace-grid">
+            <aside class="form-card">
+                <div class="form-card-head">➕ Add Tour Package</div>
+                <div class="form-card-body">
+                    <form action="/packages/add" method="POST">
+                        <label>Package Title</label>
+                        <input type="text" name="title" placeholder="e.g., 5-Day Golden Triangle Escape" required>
+                        <div class="grid-2">
+                            <div>
+                                <label>Duration (Days)</label>
+                                <input type="number" name="duration_days" min="1" value="5" required>
+                            </div>
+                            <div>
+                                <label>Price ($)</label>
+                                <input type="number" step="0.01" name="price" min="0" placeholder="1200.00" required>
+                            </div>
+                        </div>
+                        <label>Destination</label>
+                        <select name="destination_id" required>
+                            {% for d in destinations %}
+                            <option value="{{ d.id }}">{{ d.name }} ({{ d.country }})</option>
+                            {% endfor %}
+                        </select>
+                        <label>Description</label>
+                        <input type="text" name="description" placeholder="Included hotels, transfers, and activities..." required>
+                        <button type="submit" class="submit-btn">Add Package</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="records-stack">
+                {% for p in packages %}
+                <div class="record-card">
+                    <div class="record-top">
+                        <h3>{{ p.title }}</h3>
+                        <span class="status-badge">${{ "%.2f"|format(p.price) }}</span>
+                    </div>
+                    <div class="record-body">
+                        <div class="mini-grid">
+                            <div class="mini-box">
+                                <span class="mini-label">Destination</span>
+                                <span class="mini-val">{{ p.destination.name }}</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Duration</span>
+                                <span class="mini-val">{{ p.duration_days }} Days</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Package Price</span>
+                                <span class="mini-val gold">${{ "%.2f"|format(p.price) }}</span>
+                            </div>
+                        </div>
+                        <div class="excerpt-box">
+                            <p>
+                                {{ p.description[:85] }}
+                                <a href="/single/packages/{{ p.id }}">Read more →</a>
+                            </p>
+                        </div>
+                        <div class="record-footer">
+                            <a href="/single/packages/{{ p.id }}" class="btn-navy">Details</a>
+                            <a href="/edit/packages/{{ p.id }}" class="btn-amber">✏️ Edit</a>
+                            <form action="/packages/delete/{{ p.id }}" method="POST">
+                                <button type="submit" class="btn-danger">🗑 Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-card">No packages added yet. Add a destination first if needed.</div>
+                {% endfor %}
+            </section>
+        </div>
+
+        <!-- CUSTOMERS -->
+        {% elif active_tab == 'customers' %}
+        <div class="workspace-grid">
+            <aside class="form-card">
+                <div class="form-card-head">➕ Add Customer</div>
+                <div class="form-card-body">
+                    <form action="/customers/add" method="POST">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" placeholder="e.g., Maya Patel" required>
+                        <div class="grid-2">
+                            <div>
+                                <label>Email</label>
+                                <input type="text" name="email" placeholder="maya@example.com" required>
+                            </div>
+                            <div>
+                                <label>Phone</label>
+                                <input type="text" name="phone" placeholder="+1-555-0192" required>
+                            </div>
+                        </div>
+                        <label>Notes / Preferences</label>
+                        <input type="text" name="notes" placeholder="Dietary needs, seating preferences, emergency contact..." required>
+                        <button type="submit" class="submit-btn">Add Customer</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="records-stack">
+                {% for c in customers %}
+                <div class="record-card">
+                    <div class="record-top">
+                        <h3>{{ c.full_name }}</h3>
+                        <span class="status-badge">{{ c.phone }}</span>
+                    </div>
+                    <div class="record-body">
+                        <div class="mini-grid">
+                            <div class="mini-box">
+                                <span class="mini-label">Email</span>
+                                <span class="mini-val">{{ c.email }}</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Phone</span>
+                                <span class="mini-val gold">{{ c.phone }}</span>
+                            </div>
+                        </div>
+                        <div class="excerpt-box">
+                            <p>
+                                {{ c.notes[:85] }}
+                                <a href="/single/customers/{{ c.id }}">Read more →</a>
+                            </p>
+                        </div>
+                        <div class="record-footer">
+                            <a href="/single/customers/{{ c.id }}" class="btn-navy">Details</a>
+                            <a href="/edit/customers/{{ c.id }}" class="btn-amber">✏️ Edit</a>
+                            <form action="/customers/delete/{{ c.id }}" method="POST">
+                                <button type="submit" class="btn-danger">🗑 Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-card">No customers added yet.</div>
+                {% endfor %}
+            </section>
+        </div>
+
+        <!-- BOOKINGS -->
+        {% elif active_tab == 'bookings' %}
+        <div class="workspace-grid">
+            <aside class="form-card">
+                <div class="form-card-head">➕ Add Booking</div>
+                <div class="form-card-body">
+                    <form action="/bookings/add" method="POST">
+                        <label>Customer</label>
+                        <select name="customer_id" required>
+                            {% for c in customers %}
+                            <option value="{{ c.id }}">{{ c.full_name }}</option>
+                            {% endfor %}
+                        </select>
+                        <label>Tour Package</label>
+                        <select name="package_id" required>
+                            {% for p in packages %}
+                            <option value="{{ p.id }}">{{ p.title }} (${{ "%.2f"|format(p.price) }})</option>
+                            {% endfor %}
+                        </select>
+                        <div class="grid-2">
+                            <div>
+                                <label>Travel Date</label>
+                                <input type="date" name="travel_date" required>
+                            </div>
+                            <div>
+                                <label>Travelers</label>
+                                <input type="number" name="travelers_count" min="1" value="2" required>
+                            </div>
+                        </div>
+                        <label>Status</label>
+                        <select name="status" required>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <label>Booking Notes</label>
+                        <input type="text" name="notes" placeholder="Flight details, pickup point, special requests..." required>
+                        <button type="submit" class="submit-btn">Create Booking</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="records-stack">
+                {% for b in bookings %}
+                <div class="record-card">
+                    <div class="record-top">
+                        <h3>{{ b.customer.full_name }} — {{ b.package.title }}</h3>
+                        <span class="status-badge">{{ b.status }}</span>
+                    </div>
+                    <div class="record-body">
+                        <div class="mini-grid">
+                            <div class="mini-box">
+                                <span class="mini-label">Travel Date</span>
+                                <span class="mini-val">{{ b.travel_date }}</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Travelers</span>
+                                <span class="mini-val">{{ b.travelers_count }} Guests</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Status</span>
+                                <span class="mini-val gold">{{ b.status }}</span>
+                            </div>
+                        </div>
+                        <div class="excerpt-box">
+                            <p>
+                                {{ b.notes[:85] }}
+                                <a href="/single/bookings/{{ b.id }}">Read more →</a>
+                            </p>
+                        </div>
+                        <div class="record-footer">
+                            <a href="/single/bookings/{{ b.id }}" class="btn-navy">Details</a>
+                            <a href="/edit/bookings/{{ b.id }}" class="btn-amber">✏️ Edit</a>
+                            <form action="/bookings/delete/{{ b.id }}" method="POST">
+                                <button type="submit" class="btn-danger">🗑 Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-card">No bookings yet. Add a customer and package first.</div>
+                {% endfor %}
+            </section>
+        </div>
+
+        <!-- ITINERARIES -->
+        {% elif active_tab == 'itineraries' %}
+        <div class="workspace-grid">
+            <aside class="form-card">
+                <div class="form-card-head">➕ Add Itinerary Schedule</div>
+                <div class="form-card-body">
+                    <form action="/itineraries/add" method="POST">
+                        <label>Tour Package</label>
+                        <select name="package_id" required>
+                            {% for p in packages %}
+                            <option value="{{ p.id }}">{{ p.title }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="grid-2">
+                            <div>
+                                <label>Day Number</label>
+                                <input type="number" name="day_number" min="1" value="1" required>
+                            </div>
+                            <div>
+                                <label>Schedule Time</label>
+                                <input type="text" name="schedule_time" placeholder="e.g., 08:30 AM - 12:00 PM" required>
+                            </div>
+                        </div>
+                        <label>Activity Title</label>
+                        <input type="text" name="title" placeholder="e.g., Morning Temple Walk & Local Market" required>
+                        <label>Schedule Details</label>
+                        <input type="text" name="description" placeholder="Meeting point, transport, meals, and notes..." required>
+                        <button type="submit" class="submit-btn">Add Schedule</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="records-stack">
+                {% for it in itineraries %}
+                <div class="record-card">
+                    <div class="record-top">
+                        <h3>Day {{ it.day_number }}: {{ it.title }}</h3>
+                        <span class="status-badge">{{ it.schedule_time }}</span>
+                    </div>
+                    <div class="record-body">
+                        <div class="mini-grid">
+                            <div class="mini-box">
+                                <span class="mini-label">Tour Package</span>
+                                <span class="mini-val">{{ it.package.title }}</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Schedule Time</span>
+                                <span class="mini-val gold">{{ it.schedule_time }}</span>
+                            </div>
+                        </div>
+                        <div class="excerpt-box">
+                            <p>
+                                {{ it.description[:85] }}
+                                <a href="/single/itineraries/{{ it.id }}">Read more →</a>
+                            </p>
+                        </div>
+                        <div class="record-footer">
+                            <a href="/single/itineraries/{{ it.id }}" class="btn-navy">Details</a>
+                            <a href="/edit/itineraries/{{ it.id }}" class="btn-amber">✏️ Edit</a>
+                            <form action="/itineraries/delete/{{ it.id }}" method="POST">
+                                <button type="submit" class="btn-danger">🗑 Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-card">No itinerary schedules added yet.</div>
+                {% endfor %}
+            </section>
+        </div>
+
+        <!-- PAYMENTS -->
+        {% elif active_tab == 'payments' %}
+        <div class="workspace-grid">
+            <aside class="form-card">
+                <div class="form-card-head">➕ Record Payment</div>
+                <div class="form-card-body">
+                    <form action="/payments/add" method="POST">
+                        <label>Booking</label>
+                        <select name="booking_id" required>
+                            {% for b in bookings %}
+                            <option value="{{ b.id }}">#{{ b.id }} — {{ b.customer.full_name }} ({{ b.package.title }})</option>
+                            {% endfor %}
+                        </select>
+                        <div class="grid-2">
+                            <div>
+                                <label>Amount ($)</label>
+                                <input type="number" step="0.01" name="amount" min="0" placeholder="500.00" required>
+                            </div>
+                            <div>
+                                <label>Payment Method</label>
+                                <input type="text" name="method" placeholder="Card / UPI / Bank Transfer" required>
+                            </div>
+                        </div>
+                        <label>Status</label>
+                        <select name="status" required>
+                            <option value="Paid">Paid</option>
+                            <option value="Partial">Partial</option>
+                            <option value="Refunded">Refunded</option>
+                        </select>
+                        <label>Reference Note</label>
+                        <input type="text" name="reference_note" placeholder="Transaction ID or receipt summary..." required>
+                        <button type="submit" class="submit-btn">Save Payment</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="records-stack">
+                {% for pay in payments %}
+                <div class="record-card">
+                    <div class="record-top">
+                        <h3>${{ "%.2f"|format(pay.amount) }} — Booking #{{ pay.booking_id }}</h3>
+                        <span class="status-badge">{{ pay.status }}</span>
+                    </div>
+                    <div class="record-body">
+                        <div class="mini-grid">
+                            <div class="mini-box">
+                                <span class="mini-label">Customer</span>
+                                <span class="mini-val">{{ pay.booking.customer.full_name }}</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Method</span>
+                                <span class="mini-val">{{ pay.method }}</span>
+                            </div>
+                            <div class="mini-box">
+                                <span class="mini-label">Amount</span>
+                                <span class="mini-val gold">${{ "%.2f"|format(pay.amount) }}</span>
+                            </div>
+                        </div>
+                        <div class="excerpt-box">
+                            <p>
+                                {{ pay.reference_note[:85] }}
+                                <a href="/single/payments/{{ pay.id }}">Read more →</a>
+                            </p>
+                        </div>
+                        <div class="record-footer">
+                            <a href="/single/payments/{{ pay.id }}" class="btn-navy">Details</a>
+                            <a href="/edit/payments/{{ pay.id }}" class="btn-amber">✏️ Edit</a>
+                            <form action="/payments/delete/{{ pay.id }}" method="POST">
+                                <button type="submit" class="btn-danger">🗑 Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-card">No payments recorded yet.</div>
+                {% endfor %}
+            </section>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

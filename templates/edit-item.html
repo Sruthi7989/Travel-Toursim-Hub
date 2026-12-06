@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit {{ label }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-sand: #f5f4ef;
+            --forest-dark: #1b3b2b;
+            --forest-mid: #27533d;
+            --forest-soft: #e6f2ec;
+            --terracotta: #c2410c;
+            --terracotta-hover: #9a3412;
+            --surface: #ffffff;
+            --input-bg: #fafaf8;
+            --text-main: #1c1917;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 20px;
+            background-color: var(--bg-sand);
+            background-image: linear-gradient(135deg, #f5f4ef 0%, #eae7dc 100%);
+            color: var(--text-main);
+        }
+
+        .edit-wrapper {
+            width: 100%;
+            max-width: 660px;
+            background: var(--surface);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 22px 48px -12px rgba(27, 59, 43, 0.14);
+            border: 1px solid var(--border);
+        }
+
+        /* Top Botanical Banner */
+        .edit-header {
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+            padding: 28px 36px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .edit-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: #bbf7d0;
+            font-size: 14px;
+        }
+
+        .record-tag {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Form Body */
+        .edit-body {
+            padding: 32px 36px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #292524;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #d6d3d1;
+            border-radius: 11px;
+            outline: none;
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--forest-mid);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(39, 83, 61, 0.12);
+        }
+
+        /* Footer Buttons */
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 20px;
+            border-radius: 11px;
+            text-decoration: none;
+            background: var(--forest-soft);
+            color: var(--forest-dark);
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: #d1e7dd;
+        }
+
+        .update-btn {
+            flex: 1;
+            max-width: 260px;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 11px;
+            background: var(--terracotta);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .update-btn:hover {
+            background: var(--terracotta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(194, 65, 12, 0.28);
+        }
+
+        @media (max-width: 600px) {
+            .edit-header,
+            .edit-body {
+                padding: 24px 20px;
+            }
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .form-footer {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+            .update-btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="edit-wrapper">
+        <header class="edit-header">
+            <div>
+                <h1>✏️ Edit {{ label }}</h1>
+                <p class="subtitle">Modify fields below and save your changes</p>
+            </div>
+            <span class="record-tag">ID #{{ item.id }}</span>
+        </header>
+
+        <div class="edit-body">
+            <form action="/{{ module }}/edit/{{ item.id }}" method="POST">
+                {% if module == 'destinations' %}
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label>Destination Name</label>
+                            <input type="text" name="name" value="{{ item.name }}" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Country</label>
+                            <input type="text" name="country" value="{{ item.country }}" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Description</label>
+                        <input type="text" name="description" value="{{ item.description }}" required>
+                    </div>
+
+                {% elif module == 'packages' %}
+                    <div class="field-group">
+                        <label>Package Title</label>
+                        <input type="text" name="title" value="{{ item.title }}" required>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label>Duration (Days)</label>
+                            <input type="number" name="duration_days" min="1" value="{{ item.duration_days }}" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Price ($)</label>
+                            <input type="number" step="0.01" name="price" min="0" value="{{ item.price }}" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Destination</label>
+                        <select name="destination_id" required>
+                            {% for d in destinations %}
+                            <option value="{{ d.id }}" {% if d.id == item.destination_id %}selected{% endif %}>{{ d.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Description</label>
+                        <input type="text" name="description" value="{{ item.description }}" required>
+                    </div>
+
+                {% elif module == 'customers' %}
+                    <div class="field-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" value="{{ item.full_name }}" required>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label>Email</label>
+                            <input type="text" name="email" value="{{ item.email }}" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Phone</label>
+                            <input type="text" name="phone" value="{{ item.phone }}" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Notes</label>
+                        <input type="text" name="notes" value="{{ item.notes }}" required>
+                    </div>
+
+                {% elif module == 'bookings' %}
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label>Customer</label>
+                            <select name="customer_id" required>
+                                {% for c in customers %}
+                                <option value="{{ c.id }}" {% if c.id == item.customer_id %}selected{% endif %}>{{ c.full_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label>Tour Package</label>
+                            <select name="package_id" required>
+                                {% for p in packages %}
+                                <option value="{{ p.id }}" {% if p.id == item.package_id %}selected{% endif %}>{{ p.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label>Travel Date</label>
+                            <input type="date" name="travel_date" value="{{ item.travel_date }}" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Travelers Count</label>
+                            <input type="number" name="travelers_count" min="1" value="{{ item.travelers_count }}" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Status</label>
+                        <select name="status" required>
+                            <option value="Confirmed" {% if item.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                            <option value="Pending" {% if item.status == 'Pending' %}selected{% endif %}>Pending</option>
+                            <option value="Cancelled" {% if item.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Notes</label>
+                        <input type="text" name="notes" value="{{ item.notes }}" required>
+                    </div>
+
+                {% elif module == 'itineraries' %}
+                    <div class="field-group">
+                        <label>Tour Package</label>
+                        <select name="package_id" required>
+                            {% for p in packages %}
+                            <option value="{{ p.id }}" {% if p.id == item.package_id %}selected{% endif %}>{{ p.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label>Day Number</label>
+                            <input type="number" name="day_number" min="1" value="{{ item.day_number }}" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Schedule Time</label>
+                            <input type="text" name="schedule_time" value="{{ item.schedule_time }}" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Activity Title</label>
+                        <input type="text" name="title" value="{{ item.title }}" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Schedule Details</label>
+                        <input type="text" name="description" value="{{ item.description }}" required>
+                    </div>
+
+                {% elif module == 'payments' %}
+                    <div class="field-group">
+                        <label>Booking</label>
+                        <select name="booking_id" required>
+                            {% for b in bookings %}
+                            <option value="{{ b.id }}" {% if b.id == item.booking_id %}selected{% endif %}>#{{ b.id }} — {{ b.customer.full_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label>Amount ($)</label>
+                            <input type="number" step="0.01" name="amount" min="0" value="{{ item.amount }}" required>
+                        </div>
+                        <div class="field-group">
+                            <label>Payment Method</label>
+                            <input type="text" name="method" value="{{ item.method }}" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Status</label>
+                        <select name="status" required>
+                            <option value="Paid" {% if item.status == 'Paid' %}selected{% endif %}>Paid</option>
+                            <option value="Partial" {% if item.status == 'Partial' %}selected{% endif %}>Partial</option>
+                            <option value="Refunded" {% if item.status == 'Refunded' %}selected{% endif %}>Refunded</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Reference Note</label>
+                        <input type="text" name="reference_note" value="{{ item.reference_note }}" required>
+                    </div>
+                {% endif %}
+
+                <div class="form-footer">
+                    <a href="/?tab={{ module }}" class="back-link">← Cancel & Back</a>
+                    <button type="submit" class="update-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
